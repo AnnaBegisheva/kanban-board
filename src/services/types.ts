@@ -14,6 +14,7 @@ export type Board = {
 
 export type Task = {
   id: string;
+  idShort: string;
   name: string;
   assignee?: string;
   desc?: string;
@@ -50,3 +51,11 @@ export type TaskAction = {
     };
   };
 };
+
+export type DueFilter = 'overdue' | 'today' | 'withoutDue' | 'completedOnTime';
+
+export interface BoardFilters {
+  search: string;
+  due: DueFilter[];
+  labels: string[];
+}

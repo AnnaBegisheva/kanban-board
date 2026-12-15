@@ -1,30 +1,54 @@
 import { DownOutlined, LineChartOutlined, SearchOutlined } from '@ant-design/icons';
-import { Avatar, Button, Input } from 'antd';
+import { Button, Input, Select } from 'antd';
 
 import styles from './boardToolbar.module.scss';
+import type { BoardFilters } from '@services/types';
 
 // REVIEW: Когда поиск/фильтры будут реализованы, их состояние должно
 // жить не здесь, а в BoardPage или store, чтобы Board мог его читать
 
-const BoardToolbar = () => {
+interface BoardToolbarProps {
+  filters: BoardFilters;
+  onFiltersChange: (filters: BoardFilters) => void;
+  onReset: () => void;
+}
+
+const BoardToolbar: React.FC<BoardToolbarProps> = ({ filters, onFiltersChange, onReset }) => {
+  const handleSearch = (value: string) => {
+    onFiltersChange({
+      ...filters,
+      search: value,
+    });
+  };
+
   return (
     <div className={styles.toolbar}>
       <div className={styles.left}>
-        <Input className={styles.search} suffix={<SearchOutlined />} />
+        <Input
+          className={styles.search}
+          placeholder="Search tasks..."
+          suffix={<SearchOutlined />}
+          // value={filters.search}
+          onChange={(event) => handleSearch(event.target.value)}
+        />
 
-        <Avatar.Group size={36}>
-          <Avatar src="https://i.pravatar.cc/80?img=47" />
-          <Avatar src="https://i.pravatar.cc/80?img=44" />
-          <Avatar src="https://i.pravatar.cc/80?img=12" />
-          <Avatar src="https://i.pravatar.cc/80?img=32" />
+        <Select
+          mode="multiple"
+          placeholder="Filter by deadline"
+          // value={filters.due}
+          options={[
+            { label: 'Overdue', value: 'overdue' },
+            { label: 'Due today', value: 'today' },
+            { label: 'Without due date', value: 'withoutDue' },
+            { label: 'Completed on time', value: 'completedOnTime' },
+          ]}
+          onChange={(due) => onFiltersChange({ ...filters, due })}
+        />
 
-          <Avatar className={styles.more}>+3</Avatar>
-        </Avatar.Group>
-
-        <Button>
+        {/* <Button>
           Epic
           <DownOutlined />
-        </Button>
+        </Button> */}
       </div>
 
       <div className={styles.right}>

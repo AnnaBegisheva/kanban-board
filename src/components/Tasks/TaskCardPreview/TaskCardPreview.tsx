@@ -9,6 +9,7 @@ type TaskCardPreviewProps = {
 };
 
 const TaskCardPreview: React.FC<TaskCardPreviewProps> = ({ task, onCardClick }) => {
+
   return (
     <Draggable id={task.id}>
       <article className={styles.card} onClick={() => onCardClick(task.id)}>
@@ -24,7 +25,7 @@ const TaskCardPreview: React.FC<TaskCardPreviewProps> = ({ task, onCardClick }) 
               <BookOutlined />
             </span>
 
-            {task.id}
+            {task.idShort}
           </div>
         </footer>
       </article>
