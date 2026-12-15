@@ -9,6 +9,7 @@ import { useMemo, useState } from 'react';
 
 import styles from './Board.module.scss';
 import { buildColumns } from './buildColumns';
+import type { Task } from '@services/types';
 
 type BoardProps = {
   boardId: string;
@@ -53,26 +54,48 @@ const Board: React.FC<BoardProps> = ({ boardId }) => {
     }
 
     const draggedTask = tasks.find((task) => task.id === taskId);
+
+    if (!draggedTask) return;
+
     const targetTask = tasks.find((task) => task.id === targetId);
 
-    if (!draggedTask || !targetTask || draggedTask.id === targetTask.id) {
+    // Если target — колонка
+    if (!targetTask) {
+      const targetColumn = columns.find((column) => column.id === targetId);
+
+      if (!targetColumn) return;
+
+      const columnTasks = tasks.filter((task) => task.idList === targetId);
+
+      const lastTask = columnTasks.reduce<Task | undefined>(
+        (last, task) => (!last || task.pos > last.pos ? task : last),
+        undefined,
+      );
+
+      updateTask({
+        ...draggedTask,
+        idList: targetColumn.id,
+        pos: lastTask ? lastTask.pos + 1 : 1,
+      });
+
       return;
     }
 
+    if (draggedTask.id === targetTask.id) return;
+
+    // Если target — карточка
     const columnTasks = tasks
       .filter((task) => task.idList === targetTask.idList && task.id !== draggedTask.id)
       .sort((a, b) => a.pos - b.pos);
 
     const targetIndex = columnTasks.findIndex((task) => task.id === targetId);
-
     const previousTask = columnTasks[targetIndex - 1];
-
-    const nextPos = previousTask ? (previousTask.pos + targetTask.pos) / 2 : targetTask.pos - 1;
+    const newPos = previousTask ? (targetTask.pos + previousTask.pos) / 2 : targetTask.pos / 2;
 
     updateTask({
       ...draggedTask,
       idList: targetTask.idList,
-      pos: nextPos,
+      pos: newPos,
     });
   };
 

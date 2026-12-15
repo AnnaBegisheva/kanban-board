@@ -25,7 +25,7 @@ const useUpdateTask = (boardId: string) => {
     },
 
     onSuccess: (_data, newTask) => {
-      void queryClient.invalidateQueries({
+      queryClient.invalidateQueries({
         queryKey: ['actions', newTask.id],
       });
     },
