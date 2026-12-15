@@ -24,15 +24,15 @@ const BoardColumn: React.FC<BoardColumnProps> = ({ tasks, title, columnId, onCar
         <AddNewTask columnId={columnId} />
       </header>
 
-      <>
+      <Droppable id={columnId}>
         <li className={styles.tasks}>
           {tasks.map((task) => (
             <Droppable key={task.id} id={task.id}>
-              <TaskCardPreview key={task.id} task={task} onCardClick={onCardClick} />
+              <TaskCardPreview task={task} onCardClick={onCardClick} />
             </Droppable>
           ))}
         </li>
-      </>
+      </Droppable>
     </ul>
   );
 };
