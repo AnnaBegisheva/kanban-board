@@ -4,18 +4,19 @@ import TaskCard from '@components/TaskCard/TaskCard/TaskCard';
 import { DragDropProvider, type DragEndEvent } from '@dnd-kit/react';
 import useUpdateTask from '@hooks/useUpdateTask';
 import { getCardsByBoardId, getListsByBoardId } from '@services/api';
+import type { BoardFilters, Task } from '@services/types';
 import { useQuery } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';
 
 import styles from './Board.module.scss';
 import { buildColumns } from './buildColumns';
-import type { Task } from '@services/types';
 
 type BoardProps = {
   boardId: string;
+  filters?: BoardFilters;
 };
 
-const Board: React.FC<BoardProps> = ({ boardId }) => {
+const Board: React.FC<BoardProps> = ({ boardId, filters }) => {
   const tasksQueryKey = ['tasks', boardId];
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(null);
 
@@ -29,7 +30,15 @@ const Board: React.FC<BoardProps> = ({ boardId }) => {
     queryFn: () => getCardsByBoardId(boardId),
   });
 
-  const tasksByColumn = useMemo(() => buildColumns(columns, tasks), [columns, tasks]);
+  const filteredTasks = useMemo(() => {
+    const search = filters?.search.trim().toLowerCase();
+
+    if (!search) return tasks;
+
+    return tasks.filter((task) => task.name.toLowerCase().includes(search) || String(task.idShort).includes(search));
+  }, [tasks, filters?.search]);
+
+  const tasksByColumn = useMemo(() => buildColumns(columns, filteredTasks), [columns, filteredTasks]);
   const selectedTask = useMemo(() => tasks.find((task) => task.id === selectedTaskId) ?? null, [tasks, selectedTaskId]);
 
   const { mutate: updateTask } = useUpdateTask(boardId);

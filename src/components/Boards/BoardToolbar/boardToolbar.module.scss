@@ -21,6 +21,17 @@
   }
 }
 
+.select {
+  width: 200px;
+  height: 32px;
+  border-radius: 8px;
+
+  :global(.ant-select-suffix) {
+    color: #475569;
+    font-size: 20px;
+  }
+}
+
 .more {
   background: #e9edf5;
   color: #64748b;

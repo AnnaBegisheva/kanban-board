@@ -12,6 +12,12 @@ export type Board = {
   tasks: Task[];
 };
 
+type idLabel = {
+  id: string;
+  name: string;
+  color: string;
+};
+
 export type Task = {
   id: string;
   idShort: string;
@@ -24,9 +30,10 @@ export type Task = {
   // TODO: будут ли категории меняться / задаваться при создании доски? если да, то как лучше их обрабатывать и стилизовать?
   category?: 'billing' | 'accounts' | 'forms' | 'other'; // label
   dateLastActivity?: string;
-  labels?: string[]; // = categories
-  activities?: string; // = description
+  idLabels?: idLabel['id'][]; // = categories
   pos: number; // position of the task in the list
+  due?: string | null; // due date
+  dueComplete?: boolean; // whether the task is completed or not
 };
 
 export type TaskValues = Omit<Task, 'id' | 'idList' | 'date'>;

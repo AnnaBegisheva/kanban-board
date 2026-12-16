@@ -1,7 +1,7 @@
+import type { getActionsByTaskId } from '@services/api';
 import { formatDate } from '@utils/formatDate';
 import { Typography } from 'antd';
 import { memo } from 'react';
-import type { getActionsByTaskId } from '@services/api';
 
 type TaskHistoryItemProps = {
   activity: Awaited<ReturnType<typeof getActionsByTaskId>>[number];

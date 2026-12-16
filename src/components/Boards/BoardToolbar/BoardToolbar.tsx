@@ -1,26 +1,24 @@
-import { DownOutlined, LineChartOutlined, SearchOutlined } from '@ant-design/icons';
+import { DownOutlined, LineChartOutlined, SearchOutlined, SlidersOutlined } from '@ant-design/icons';
+import type { BoardFilters } from '@services/types';
 import { Button, Input, Select } from 'antd';
 
 import styles from './boardToolbar.module.scss';
-import type { BoardFilters } from '@services/types';
 
 // REVIEW: Когда поиск/фильтры будут реализованы, их состояние должно
 // жить не здесь, а в BoardPage или store, чтобы Board мог его читать
 
-interface BoardToolbarProps {
+type BoardToolbarProps = {
   filters: BoardFilters;
   onFiltersChange: (filters: BoardFilters) => void;
-  onReset: () => void;
-}
+};
 
-const BoardToolbar: React.FC<BoardToolbarProps> = ({ filters, onFiltersChange, onReset }) => {
-  const handleSearch = (value: string) => {
+const BoardToolbar: React.FC<BoardToolbarProps> = ({ filters, onFiltersChange }) => {
+  const handleSearch = (search: string) => {
     onFiltersChange({
       ...filters,
-      search: value,
+      search,
     });
   };
-
   return (
     <div className={styles.toolbar}>
       <div className={styles.left}>
@@ -28,13 +26,16 @@ const BoardToolbar: React.FC<BoardToolbarProps> = ({ filters, onFiltersChange, o
           className={styles.search}
           placeholder="Search tasks..."
           suffix={<SearchOutlined />}
-          // value={filters.search}
+          value={filters.search}
           onChange={(event) => handleSearch(event.target.value)}
+          allowClear
         />
 
         <Select
+          className={styles.select}
           mode="multiple"
-          placeholder="Filter by deadline"
+          placeholder="Filter"
+          suffixIcon={<SlidersOutlined />}
           // value={filters.due}
           options={[
             { label: 'Overdue', value: 'overdue' },
@@ -42,13 +43,8 @@ const BoardToolbar: React.FC<BoardToolbarProps> = ({ filters, onFiltersChange, o
             { label: 'Without due date', value: 'withoutDue' },
             { label: 'Completed on time', value: 'completedOnTime' },
           ]}
-          onChange={(due) => onFiltersChange({ ...filters, due })}
+          // onChange={(due) => onFiltersChange({ ...filters, due })}
         />
-
-        {/* <Button>
-          Epic
-          <DownOutlined />
-        </Button> */}
       </div>
 
       <div className={styles.right}>

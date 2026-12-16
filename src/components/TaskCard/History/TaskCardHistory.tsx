@@ -2,6 +2,7 @@ import { getActionsByTaskId } from '@services/api';
 import { useQuery } from '@tanstack/react-query';
 import { Collapse, Timeline, Typography } from 'antd';
 import { memo } from 'react';
+
 import TaskHistoryItem from '../TaskHistoryItem/TaskHistoryItem';
 
 type TaskHistoryProps = {
